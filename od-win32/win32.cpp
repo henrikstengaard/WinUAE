@@ -5811,6 +5811,10 @@ static void WIN32_HandleRegistryStuff (void)
 
 	regqueryint(NULL, _T("KeySwapBackslashF11"), &key_swap_hack);
 	regqueryint(NULL, _T("KeyEndPageUp"), &key_swap_end_pgup);
+	regqueryint(NULL, _T("KeyboardDirectInput"), &keyboard_directinput);
+	if (keyboard_directinput) {
+		no_rawinput |= 1;
+	}
 
 	tmp[0] = 0;
 	size = sizeof(tmp) / sizeof(TCHAR);

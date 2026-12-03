@@ -20,6 +20,8 @@ int no_windowsmouse = 0;
 int winekeyboard = 0;
 int key_swap_hack = 0;
 int key_swap_end_pgup = 0;
+// saved setting: read keyboard using DirectInput, applied to no_rawinput at startup
+int keyboard_directinput = 0;
 
 #define _WIN32_WINNT 0x501 /* enable RAWINPUT support */
 
@@ -1654,6 +1656,10 @@ static bool initialize_rawinput (void)
 				}
 			}
 			if (type == RIM_TYPEKEYBOARD) {
+				// DirectInput enumerates keyboards if rawinput keyboard is disabled
+				if (no_rawinput & 1) {
+					continue;
+				}
 				if (num_keyboard >= rnum_kb) {
 					continue;
 				}
@@ -2035,7 +2041,7 @@ static bool initialize_rawinput (void)
 		}
 	}
 
-	if (rnum_kb	&& num_keyboard < MAX_INPUT_DEVICES - 1) {
+	if (rnum_kb && !(no_rawinput & 1) && num_keyboard < MAX_INPUT_DEVICES - 1) {
 		struct didata *did = di_keyboard + num_keyboard;
 		num_keyboard++;
 		rnum_kb++;
@@ -2603,6 +2609,10 @@ static void handle_rawinput_2 (RAWINPUT *raw, LPARAM lParam)
 		if (rp_isactive ())
 			return;
 #endif
+		// keyboard is read using DirectInput
+		if (!rawinput_enabled_keyboard)
+			return;
+
 		if (key_swap_hack == 1) {
 			if (scancode == DIK_F11) {
 				scancode = DIK_EQUALS;

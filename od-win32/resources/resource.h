@@ -1383,6 +1383,7 @@
 #define IDC_SER_RI                      1868
 #define IDC_SER_CRLF                    1869
 #define IDC_ACTIVATEMONITOR             1869
+#define IDC_KEYBOARD_DIRECTINPUT        1870
 #define ID__FLOPPYDRIVES                40004
 #define ID_FLOPPYDRIVES_DF0             40005
 #define ID_ST_CONFIGURATION             40010
@@ -1438,7 +1439,7 @@
 #define _APS_3D_CONTROLS                     1
 #define _APS_NEXT_RESOURCE_VALUE        407
 #define _APS_NEXT_COMMAND_VALUE         40054
-#define _APS_NEXT_CONTROL_VALUE         1870
+#define _APS_NEXT_CONTROL_VALUE         1871
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif

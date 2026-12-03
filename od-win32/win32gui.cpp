@@ -18924,6 +18924,7 @@ static void values_to_inputdlg (HWND hDlg)
 	SetDlgItemInt (hDlg, IDC_INPUTSPEEDA, workprefs.input_joymouse_multiplier, FALSE);
 	CheckDlgButton(hDlg, IDC_INPUTDEVICEDISABLE, (!input_total_devices || inputdevice_get_device_status(input_selected_device)) ? BST_CHECKED : BST_UNCHECKED);
 	CheckDlgButton(hDlg, IDC_KEYBOARD_ENDHACK, key_swap_end_pgup ? BST_CHECKED : BST_UNCHECKED);
+	CheckDlgButton(hDlg, IDC_KEYBOARD_DIRECTINPUT, keyboard_directinput ? BST_CHECKED : BST_UNCHECKED);
 	if (key_swap_hack == 2) {
 		CheckDlgButton(hDlg, IDC_KEYBOARD_SWAPHACK, BST_INDETERMINATE);
 	} else {
@@ -20513,6 +20514,13 @@ static INT_PTR CALLBACK InputDlgProc (HWND hDlg, UINT msg, WPARAM wParam, LPARAM
 				key_swap_end_pgup = IsDlgButtonChecked(hDlg, IDC_KEYBOARD_ENDHACK);
 				regsetint(NULL, _T("KeyEndPageUp"), key_swap_end_pgup);
 				values_to_inputdlg(hDlg);
+			}
+			break;
+		case IDC_KEYBOARD_DIRECTINPUT:
+			{
+				// takes effect when WinUAE is started next time
+				keyboard_directinput = IsDlgButtonChecked(hDlg, IDC_KEYBOARD_DIRECTINPUT);
+				regsetint(NULL, _T("KeyboardDirectInput"), keyboard_directinput);
 			}
 			break;
 		case IDC_KEYBOARD_SWAPHACK:
