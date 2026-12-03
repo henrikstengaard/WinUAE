@@ -1552,6 +1552,7 @@ static bool initialize_rawinput (void)
 	int rmouse = 0, rkb = 0, rhid = 0;
 	TCHAR tmp[100];
 	bool rdp_bug = false;
+	bool keyboard_found = false;
 
 	bufsize = 10000 * sizeof (TCHAR);
 	bufp = xmalloc (TCHAR, 2 * bufsize / sizeof (TCHAR));
@@ -1607,6 +1608,8 @@ static bool initialize_rawinput (void)
 
 		if (raw_handles < MAX_RAW_HANDLES)
 			rawinputhandles[raw_handles++] = h;
+		if (type == RIM_TYPEKEYBOARD)
+			keyboard_found = true;
 		if (GetRawInputDeviceInfo (h, RIDI_DEVICENAME, NULL, &vtmp) == 1) {
 			write_log(_T("%d: %d %p RIDI_DEVICENAME (1) failed %08x\n"), rawcnt, type, h, GetLastError());
 			continue;
@@ -2066,10 +2069,13 @@ static bool initialize_rawinput (void)
 	for (int i = 0; i < num_joystick; i++)
 		sortobjects (&di_joystick[i]);
 
-	if (rdp_bug && rnum_kb == 0 && !(no_rawinput & 1)) {
-		// if rdp_bug and no keyboards found: disable rawinput keyboard and use directinput to read keyboard.
+	if ((rdp_bug || keyboard_found) && rnum_kb == 0 && !(no_rawinput & 1)) {
+		// No usable keyboards found, either because of rdp_bug or because all keyboards are RDP devices:
+		// disable rawinput keyboard and use directinput to read keyboard.
 		no_rawinput |= 1;
-		write_log(_T("RDP RAWINPUT bug detected, disabling RAWINPUT keyboard support. Using DirectInput to read keyboard.\n"));
+		// Rawinput may have been already selected if this is device change.
+		rawinput_enabled_keyboard = false;
+		write_log(_T("No usable RAWINPUT keyboards (RDP bug=%d), disabling RAWINPUT keyboard support. Using DirectInput to read keyboard.\n"), rdp_bug);
 	}
 
 	return 1;

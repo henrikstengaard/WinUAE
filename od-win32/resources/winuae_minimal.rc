@@ -941,7 +941,7 @@ BEGIN
     PUSHBUTTON      "Swap 1<>2",IDC_INPUTSWAP,324,302,70,14
     CONTROL         "Swap Backslash/F11",IDC_KEYBOARD_SWAPHACK,"Button",BS_AUTO3STATE | WS_TABSTOP,209,302,87,10
     CONTROL         "Page Up = End",IDC_KEYBOARD_ENDHACK,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,111,302,87,10
-    CONTROL         "DirectInput keyboard (restart)",IDC_KEYBOARD_DIRECTINPUT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,3,302,106,10
+    CONTROL         "DirectInput keyboard [] Read keyboard using DirectInput instead of raw input. Takes effect when WinUAE is restarted.",IDC_KEYBOARD_DIRECTINPUT,"Button",BS_AUTOCHECKBOX | WS_TABSTOP,5,302,100,10
 END
 
 IDD_FILTER DIALOGEX 0, 0, 396, 316
